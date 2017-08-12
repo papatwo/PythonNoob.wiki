@@ -1,0 +1,27 @@
+# Welcome to the PythonNoob wiki!
+## 记点小笔记
+***
+### Intro
+1. python是一种解释型语言（需要逐行翻译给CPU）；C是一种编译型语言（CPU直接执行）
+2. 解释型语言运行速度慢，但无法加密（必须发布源代码）；编译型语言运行速度快，可加密（编译后有机器码，eg. exe文件）
+
+#### 解释器
+1. 官方解释器CPython，命令行运行`python`启动
+2. 交互解释器IPython（即Jupyter Notebook）在浏览器上进行交互
+
+### 运行交互环境 
+1. CPython <br />
+ start `python`
+ exit `exit()`
+
+2. IPython <br />
+ Anaconda
+
+3. print message <br/>
+`print 'message'`
+
+### 运行程序
+1. save script as `.py` format
+2. cd to directory in terminal and `python filename.py` <br/>
+3. **直接运行** <br/>
+在`.py`文件第一行加上 `#!/usr/bin/env python`, 然后在终端输入命令 `$ chmod a+x hello.py`，即可在终端输入`./path/filename.py`直接运行`.py`文件
