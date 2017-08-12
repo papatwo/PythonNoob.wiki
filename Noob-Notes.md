@@ -25,3 +25,7 @@
 2. cd to directory in terminal and `python filename.py` <br/>
 3. **直接运行** <br/>
 在`.py`文件第一行加上 `#!/usr/bin/env python`, 然后在终端输入命令 `$ chmod a+x hello.py`，即可在终端输入`./path/filename.py`直接运行`.py`文件
+
+### 输入输出
+1. 输入： `var = raw_input('content')`
+2. 输出： `print var`
