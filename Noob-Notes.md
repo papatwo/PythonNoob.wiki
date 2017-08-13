@@ -51,3 +51,53 @@
 ### list和tuple
 list可以增加删除元素，用`[]`框住；tuple元素确定后不可更改，用`()`框住 <br/>
 index都从0开始
+
+### 条件判断和循环
+1. 条件判断
+```python
+if 条件 : #注意冒号
+    do something
+```
+```python
+if 条件 :
+    do something
+else :
+    do some other things
+```
+```python
+if 条件:
+    do something
+elif 条件2 : #可以有多个elif
+    do something
+else :
+    do some other things
+```
+
+2. 循环
+  * `for ... in`依次迭代list里的元素
+```python
+names = ['a', 'b', 'c']
+for name in names :
+    print name
+```
+>所以`for x in ...`循环就是把每个元素代入变量x，然后执行缩进块的语句。
+
+ * `while`
+```python
+while 条件 :
+    do something
+```
+
+### dict和set
+1. dict
+```python
+names = ['a', 'b', 'c']
+scores = [1, 2, 3]
+#等同于
+d = {'a':1, 'b':2, 'c':3} #查找速度更快，注意curly bracket
+
+>>> d = ['a']
+1
+```
+dict的key必须是不可变对象因为通过key计算位置的算法Hash算法要保证其正确性，eg. list不能作为key
+
