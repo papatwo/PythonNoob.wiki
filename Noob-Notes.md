@@ -101,3 +101,16 @@ d = {'a':1, 'b':2, 'c':3} #查找速度更快，注意curly bracket
 ```
 dict的key必须是不可变对象因为通过key计算位置的算法Hash算法要保证其正确性，eg. list不能作为key
 
+2. set
+set中储存的key没有重复的，相当于matlab中的`unique`且会做sort（如果是数字的话）
+用`add(key)`和`remove(key)`分别可做key的增加和减少，但重复添加key没有效果
+
+>str是不变对象`'abc'`; list是可变对象`['a', 'b', 'c']`<br/>
+```python
+>>> a = 'abc' # 'abc'为字符串，不可变对象；a为变量，指向内容'abc'
+'abc'
+>>> a.replace('a','A') # 变量a指向的内容
+'Abc'
+>>> a
+'abc' # 然而a本身指向的内容还是'abc'
+```
