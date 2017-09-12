@@ -124,3 +124,12 @@ set中储存的key没有重复的，相当于matlab中的`unique`且会做sort�
 >>> a(-1)
 1
 ```
+
+### 模块
+1. >表示模块的文档注释，任何模块代码的第一个字符串都被视为模块的文档注释
+2. >`sys`模块有一个`argv`变量，用list存储了命令行的所有参数。argv至少有一个元素，因为第一个参数永远是该.py文件的名称，例如：<br/>
+运行python hello.py获得的sys.argv就是['hello.py']；<br/>
+运行python hello.py Michael获得的sys.argv就是['hello.py', 'Michael']。
+3. 作用域 
+>类似`__xxx__`这样的变量是特殊变量，可以被直接引用，但是有特殊用途，比如上面的`__author__`，`__name__`就是特殊变量，我们自己的变量一般不要用这种变量名；
+>类似`_xxx`和`__xxx`这样的函数或变量就是非公开的（private），不应该被引用
