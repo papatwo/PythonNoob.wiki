@@ -134,3 +134,16 @@ set中储存的key没有重复的，相当于matlab中的`unique`且会做sort�
 >类似`__xxx__`这样的变量是特殊变量，可以被直接引用，但是有特殊用途，比如上面的`__author__`，`__name__`就是特殊变量，我们自己的变量一般不要用这种变量名；
 >类似`_xxx`和`__xxx`这样的函数或变量就是非公开的（private），不应该被引用
 4. 调用module里的函数时先在python里`import moduleName`，然后用`moduleName.functionName(var)`
+
+
+### 安装模块
+1. 以图片模块为例：<br/>
+安装命令：pip install ModuleName，此处图片模块名字为PIL（python image library）。但是PIL只支持32位系统，使用第三方的pillow（PIL的fork），即`pip install pillow`。
+安装完成后进入python，导入PIL并调用PIL里的函数：
+```python
+>>> python
+>>> from PIL import Image # 因为安装的是pillow，不能直接import Image
+>>> image=Image.open("/path/fileName") # 图片文件
+>>> image.show() # 显示图片
+>>> print image.format, image.size, image.mode # 获取图片信息
+MPO (6016, 4016) RGB
