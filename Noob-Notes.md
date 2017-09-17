@@ -154,6 +154,7 @@ def enroll(name, gender, age=6, city='Beijing'):
 (0, 1, 2)
 >>> 'ABCDEFG'[::2] # 切片一个string，从头到尾割2个。'ABCDEFG'[:6:2]：第一个到第六个，每2个切一次 即matlab里的1:2:6
 'ACEG'
+```
 
 ### 列表生成
 ```python
