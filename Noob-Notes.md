@@ -118,12 +118,107 @@ set中储存的key没有重复的，相当于matlab中的`unique`且会做sort�
 >对于不变对象来说，调用对象自身的任意方法，也不会改变该对象自身的内容。相反，这些方法会创建新的对象并返回，这样，就保证了不可变对象本身永远是不可变的。
 
 ### 函数
-可以把库里面已有的函数名assign到一个变量里，然后用这个变量名做为函数来call
+1. 可以把库里面已有的函数名assign到一个变量里，然后用这个变量名做为函数来call
 ```python
 >>> a = abs
 >>> a(-1)
 1
 ```
+2. 自定义函数时有时需要定义默认参数，在定义参数时用等号定义：
+```python
+def enroll(name, gender, age=6, city='Beijing'):
+    print 'name:', name
+    print 'gender:', gender
+    print 'age:', age
+    print 'city:', city
+```
+> 定义默认参数要牢记一点：默认参数必须指向不变对象！
+
+3. 参数类型：
+> 可变参数既可以直接传入：func(1, 2, 3)，又可以先组装list或tuple，再通过*args传入：func(*(1, 2, 3))；<br/>
+关键字参数既可以直接传入：func(a=1, b=2)，又可以先组装dict，再通过**kw传入：func(**{'a': 1, 'b': 2})。
+
+4. 递归：
+> 使用递归函数需要注意防止栈溢出。在计算机中，函数调用是通过栈（stack）这种数据结构实现的，每当进入一个函数调用，栈就会加一层栈帧，每当函数返回，栈就会减一层栈帧。由于栈的大小不是无限的，所以，递归调用的次数过多，会导致栈溢出。解决递归调用栈溢出的方法是通过尾递归优化，事实上尾递归和循环的效果是一样的，所以，把循环看成是一种特殊的尾递归函数也是可以的。尾递归是指，在函数返回的时候，调用自身本身，并且，return语句不能包含表达式，例如`n * fact(n-1)`。这样，编译器或者解释器就可以把尾递归做优化，使递归本身无论调用多少次，都只占用一个栈帧，不会出现栈溢出的情况。
+
+### 切片
+1. python的index从0开始
+2. 几个例子：
+```python
+>>> L[0:3] # 取0-2（不包括3）
+>>> L[:3] # 取3之前的所有
+>>> L[-2:] # 从倒数第二个去到最后 -2：end
+>>> L[-2:-1] # 从倒数第二个取到最后的前一个（不包括最后一个） -2：end-1
+>>> L[:] # 复制整个list
+>>> (0, 1, 2, 3, 4, 5)[:3] # 切片一个tuple
+(0, 1, 2)
+>>> 'ABCDEFG'[::2] # 切片一个string，从头到尾割2个。'ABCDEFG'[:6:2]：第一个到第六个，每2个切一次 即matlab里的1:2:6
+'ACEG'
+
+### 列表生成
+```python
+>>> [x * x for x in range(1, 11) if x % 2 == 0] # 可以直接在列表里写生成条件
+[4, 16, 36, 64, 100]
+
+>>> [m + n for m in 'ABC' for n in 'XYZ'] # 还可以套N个loop
+['AX', 'AY', 'AZ', 'BX', 'BY', 'BZ', 'CX', 'CY', 'CZ']
+
+
+# 创造生成器以储存算法，节约储存空间
+>>> L = [x * x for x in range(10)]
+>>> L
+[0, 1, 4, 9, 16, 25, 36, 49, 64, 81]
+>>> g = (x * x for x in range(10)) # 讲列表的[]改成（）
+>>> g # 获得一个generator，用于储存生成列表的算法
+<generator object <genexpr> at 0x104feab40>
+
+# 如果要一个一个打印出来，可以通过generator的next()方法，但是过于麻烦
+>>> g.next()
+0
+>>> g.next()
+1
+>>> g.next()
+4
+
+# 一般使用for循环迭代，generator也是可迭代对象
+>>> g = (x * x for x in range(10))
+>>> for n in g:
+...     print n
+...
+0
+1
+4
+9
+16
+25
+36
+49
+64
+81
+
+# 在函数中，用yield代替等号，则该函数被视为一个generator，以Fibonacci数列生成为例
+# 函数表达
+def fib(max):
+    n, a, b = 0, 0, 1
+    while n < max:
+        print b
+        a, b = b, a + b
+        n = n + 1
+
+# generator表达
+def fib(max):
+    n, a, b = 0, 0, 1
+    while n < max:
+        yield b # 变化！！！
+        a, b = b, a + b
+        n = n + 1
+```
+
+> 这里，最难理解的就是generator和函数的执行流程不一样。函数是顺序执行，遇到return语句或者最后一行函数语句就返回。而变成generator的函数，在每次调用next()的时候执行，遇到yield语句返回，再次执行时从上次返回的yield语句处继续执行。
+
+
+
+
 
 ### 模块
 1. >表示模块的文档注释，任何模块代码的第一个字符串都被视为模块的文档注释
@@ -147,3 +242,7 @@ set中储存的key没有重复的，相当于matlab中的`unique`且会做sort�
 >>> image.show() # 显示图片
 >>> print image.format, image.size, image.mode # 获取图片信息
 MPO (6016, 4016) RGB
+>>> image.thumbnail((200, 100)) # 生成一个略缩图
+>>> image.save('Full path+file name+format', 'JPEG') # 储存
+```
+
