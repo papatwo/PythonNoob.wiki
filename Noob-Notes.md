@@ -317,3 +317,17 @@ Type "help", "copyright", "credits" or "license" for more information.
 >>> hello.test()
 Hello, world!
 ```
+
+### 别名
+导入模块时使用别名可根据当前运行环境选择最合适的模块
+例如String.IO和cStringIO的选择
+```
+try:
+    import cStringIO as StringIO
+except ImportError: # 导入失败会捕获到ImportError
+    import StringIO
+``` 
+这样就优先导入cString，如果cString不支持再导入String
+
+### 作用域
+private variable：```_var_name``` or ```__var_name```
