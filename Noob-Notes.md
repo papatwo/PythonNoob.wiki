@@ -348,3 +348,105 @@ except ImportError: # 导入失败会捕获到ImportError
 
 ### 作用域
 private variable：```_var_name``` or ```__var_name```
+
+
+### 类和实例 class&instance
+**类** （抽象的）模板 <br/> 
+**实例** 根据模板创建的具体对象
+
+定义**类** ```class```，紧接类名，紧接（object）--表该类是从哪个类继承下来的:
+
+```python
+class Student(object):
+	pass
+```
+创建**实例**, 类名+（） 
+
+```python
+>>> bart = Student()
+>>> bart
+<_main_.Student object> # 指向Student里的一个object
+>>> Student
+<class>
+
+# 给实例bart绑定属性，直接define：
+>>> bart.name = 'Bart Simpson'
+>>> bart.name
+'Bart Simpson'
+```
+或者是通过initialise类的模板来绑定：
+
+```python
+class Student(object)
+
+	def _init_(self, name, score): # 第一个参数一定是self，指向实例本身，后面的属性绑定在self上，但创建的时候不用传self
+		self.name = name
+		self.score = score
+```
+通过init创建实例：
+
+```python
+>>> bart = Student('Bart Simpson', 59)
+>>> bart.name
+'Bart Simpson'
+>>> bart.score
+59
+```
+
+### 数据封装
+对实例中的数据进行访问，可直接在类中定义一个访问函数，从而封存数据，不再从外界调用函数访问：
+
+```python
+class Student(object)
+
+	def _init_(self, name, score): # 第一个参数一定是self，指向实例本身，后面的属性绑定在self上，但创建的时候不用传self
+		self.name = name
+		self.score = score
+		
+	def print_score(self):
+		print '%s: %s' % (self.name, self.score)
+```
+直接从封装数据中访问数据：
+
+```python
+>>> bart.print_score()
+Bart Simpson: 59
+```
+
+用封装给Student类增加新的方法：
+
+```python
+class Student(object)
+
+	def _init_(self, name, score): # 第一个参数一定是self，指向实例本身，后面的属性绑定在self上，但创建的时候不用传self
+		self.name = name
+		self.score = score
+		
+	def print_score(self):
+		print '%s: %s' % (self.name, self.score)
+		
+	def get_grade(self):
+		if self.score >=90:
+			return ‘A’
+		elif self.score >=60:
+			return 'B'
+		else:
+			return 'C'
+```
+然后通过实例直接调用get_grade函数：
+
+```python
+>>> bart.get_grade()
+'C'
+```
+
+
+
+
+
+
+
+
+
+
+
