@@ -439,6 +439,118 @@ class Student(object)
 >>> bart.get_grade()
 'C'
 ```
+### 继承和多态
+
+定义一个class（类）的时候，可以继承其他类的attribute：
+
+```python
+# 父类
+class Animal(object):
+	def run(self):
+		print 'Animal is runing...'
+```
+子类Dog和Cat时就可以从Animal类继承他的attribute，但其实他们俩什么事都没干：
+
+```python
+class Dog(Animal):
+	pass
+	
+class Cat(Animal):
+	pass
+```
+运行：
+
+```python
+>>> Dog.run()
+'Animal is running...'
+
+>>> Cat.run()
+'Animal is running...'
+```
+在子类里加入子类自己的新attribute：
+
+```python
+class Dog(Animal):
+	def run(self):
+		print 'Dog is running...'
+	
+	def eat(self):
+		print 'Eating meat...'
+```
+这时，子类Dog就存在了一个和父类Animal一样的attribute，运行时则会调用子类的attribute，获得***多态***：</br>
+N.B 类也属于一种数据类型，判断一个变量是什么类型用：
+
+```python
+>>> a = list() # a是list类型
+>>> b = Animal() # b是Animal类型
+>>> c = Dog() # c是Dog类型
+>>> isinstance(a, list)
+True
+>>> isinstance(b, Animal)
+True
+>>> isinstance(c, Dog)
+True
+
+>>> isinstance(c, Animal)
+True # c不仅是Dog还是Animal，因为Dog是从Animal继承下来的一个类，子类可是是父类的数据类型，但父类不能使子类的数据类型
+```
+如何理解***多态***的好处：</br>
+写一个函数，输入为一个Animal类型的变量：
+
+```python
+def run_twice(animal): # animal是一个animal类型的数据，不是Animal这个类本身
+	animal.run()
+	animal.run()
+```
+运行：
+
+```python
+>>> run_twice(Animal())
+'Animal is running...'
+'Animal is running...'
+
+>>> run_twice(Dog())
+'Dog is running...'
+'Dog is running...'
+
+>>> run_twice(Cat())
+'Cat is running...'
+'Cat is running...'
+```
+这个时候再加一个类型，从Animal class派生：
+
+```python
+class Tortoise(Animal):
+	def run(self):
+		pring 'Tortoise is running slowly...'
+```
+调用```run_twice()```时传入Tortoise得到：
+
+```python
+>>> run_twice(Tortoise())
+'Tortoise is running slowly...'
+'Tortoise is running slowly...'
+```
+>>> 多态的好处就是，当我们需要传入Dog、Cat、Tortoise……时，我们只需要接收Animal类型就可以了，因为Dog、Cat、Tortoise……都是Animal类型，然后，按照Animal类型进行操作即可。由于Animal类型有run()方法，因此，传入的任意类型，只要是Animal类或者子类，就会自动调用实际类型的run()方法，这就是多态的意思：对于一个变量，我们只需要知道它是Animal类型，无需确切地知道它的子类型，就可以放心地调用run()方法，而具体调用的run()方法是作用在Animal、Dog、Cat还是Tortoise对象上，由运行时该对象的确切类型决定，这就是多态真正的威力：调用方只管调用，不管细节，而当我们新增一种Animal的子类时，只要确保run()方法编写正确，不用管原来的代码是如何调用的。这就是著名的“开闭”原则：
+对扩展开放：允许新增Animal子类；
+对修改封闭：不需要修改依赖Animal类型的run_twice()等函数。
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
