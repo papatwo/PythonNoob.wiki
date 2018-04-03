@@ -535,6 +535,65 @@ class Tortoise(Animal):
 对扩展开放：允许新增Animal子类；
 对修改封闭：不需要修改依赖Animal类型的run_twice()等函数。
 
+### 获取对象信息
+判断数据类型可使用以下几种函数：
+
+```python
+type(something) # 方便对independent的数据进行判断
+
+isinstance(instance, class) # 方便对instance-class之间的关系进行判断
+>>> a = Animal()
+>>> d = Dog()
+>>> h = Husky()
+
+>>> isinstance(h, Husky) 
+True
+>>> isinstance(h, Animal) 
+True
+```
+
+使用```dir()```获得一个对象所有的属性和方法</br>
+使用```len()```或```something.__len__()```获取长度，后者是前者内部的方法，所以如果自己写的class也想用len()就写一个__len
+__()，如下：
+
+```python
+>>> class myOjbt(object):
+...		def __len__(self):
+...			return 100
+...
+
+>>>obj = myOjbt()
+>>>len(obj)
+100
+```
+使用```lower()```返回小写字符串</br>
+使用```hasattr()```判断对象里是否有某属性</br>
+使用```setattr()```直接在对象里设置新/更改属性</br>
+使用```getattr()```获取属性值
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 
