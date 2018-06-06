@@ -5,7 +5,7 @@
 </br>
 <br>```type(var)```: var type
 </br>
-### array slicing
+### array slicing [一个tutorial](http://shmilyaw-hotmail-com.iteye.com/blog/1782733)
 <br>```arr[1,3]```: 1-row number, 3-col number
 </br>
 <br>```arr[:,3]```: :-all rows, 3-col number
