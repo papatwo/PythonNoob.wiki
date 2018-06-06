@@ -21,4 +21,5 @@
 f, axs = plt.subplots(2, 2, figsize=(16, 9)) # 2x2 subplots and define figsize
 axs[0, 0].imshow(wrap_img) # imshow (1,1)subplot
 axs[0, 0].set_title('Original Image', fontsize=18)
+plt.show()
 ```
