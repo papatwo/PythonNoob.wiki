@@ -5,6 +5,8 @@
 </br>
 <br>```type(var)```: var type
 </br>
+<br>```len(var)```: var length
+</br>
 
 ### array slicing [一个tutorial](http://shmilyaw-hotmail-com.iteye.com/blog/1782733)
 <br>```arr[1,3]```: 1-row number, 3-col number
