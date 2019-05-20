@@ -1,6 +1,6 @@
 # 记点小笔记2
 ##  Iterator：一个一个数
-Python for each的背后是通过调用 iter(seq) 来实现的，大部分Pyhton的内置接口都是名字前后加个双下划线。所以我只要实现 JysFantasticList.__iter__()  就可以调用 iter(JysFantasticList()) 了
+Python for each的背后是通过调用 iter(seq) 来实现的，大部分Pyhton的内置接口都是名字前后加个双下划线。所以我只要实现 `JysFantasticList.__iter__()`  就可以调用 `iter(JysFantasticList())` 了
 ```python
 for elem in iter(seq):
   do_shits()
@@ -77,3 +77,4 @@ repeat
 count
 reduce
 ```
+#### N.B. 以上笔记来自袁老师的讲课
