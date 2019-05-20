@@ -16,7 +16,8 @@ while True:
     pass
 ```
 
-##  Generator是什么？
+##  Generator：一个一个吐
+### Generator是什么？
 generator，正在进行时的，一个一个往外吐<br/>
 非generator的seq比如list和tuple，扑克牌，一次划开<br/>
 generator一叠牌，只能看到面上的一张，一张一张发<br/>
@@ -28,7 +29,7 @@ eg.
 
 iterator是用generator做的，iter()返回的是一个generator
 
-## 为什么要用Generator？
+### 为什么要用Generator？
 （实际）时间上不会快（但是感官上会快）
 
 想象一个工厂，面包一个一个被吐出来，源源不断的，不知道头在哪里<br/>
@@ -41,7 +42,7 @@ iterator是用generator做的，iter()返回的是一个generator
 比如要储存所有自然数的集合，list是存不下的，但是可以用generator。<br/>
 实际上不会运用到无穷的数据，好处体现在streaming：数据一点一点过来，不知道尽头在哪里<br/>
 
-## 怎么做Generator？
+### 怎么做Generator？
 用comprehension：<br/>
 `[]`：list<br/>
 `()`：生成器
@@ -49,7 +50,7 @@ iterator是用generator做的，iter()返回的是一个generator
 generator不用他的时候是不会出东西<br/>
 写generator的时候不用return（return之后调用记录消掉了），用yield（会设一个存档点，下次调用的时候接着从这里）
 
-## 怎么用Generator？
+### 怎么用Generator？
 `next(iter)`
 `next(generator)`
 
