@@ -10,3 +10,14 @@ class PartyAnimal:
 	def __del__(self): # 当该obj被assign新value的时候自动call discard method
 		pass
 ```
+```__init__```也可以接受用于initialise的parameter
+```python
+class PartyAnimal:
+	def __init__(self, nam):
+		self.name = nam
+
+	def __del__(self):
+		pass
+
+s.PartyAnimal('sally') # 在main里创建该类的obj时输入的parameter都会传入__init__作为initialization的参数
+```
