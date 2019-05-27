@@ -35,43 +35,43 @@ database有自己独立的的language和语法也就是SQL，SQL命令的构成�
 ## 基本语法
 # INSERT
 * hard code，直接编辑value的内容by typing
-```
+```python
 cur.execute("INSERT INTO Tracks VALUES ('My Way', 15)")
 ```
 * tuple：reference variable by using placeholder ```?```，后接reference的内容（以tuple的形式），可以是variable name
-```
+```python
 cur.execute('INSERT INTO Tracks VALUES (?, ?)', ('Thunderstruck', 20))
 ```
 * dict：reference variable by using dict key placeholder ```:key_name```，后接reference内容（以dict形式），可以是variable name
-```
+```python
 cur.execute('INSERT INTO Tracks VALUES (:title, :plays)', {'title':'Thunderstruck', 'plays':20})
 ```
 
 # SELECT with WHERE
 * hard code，直接编辑value的内容by typing
-```
+```python
 cur.execute("SELECT * FROM Tracks WHERE title = 'My Way' ")
 print(cur.fetchall())
 ```
 * tuple：reference variable by using placeholder ```?```，后接reference的内容（以tuple的形式），可以是variable name
-```
+```python
 cur.execute("SELECT * FROM Tracks WHERE title = ?", ('My Way',))
 print(cur.fetchall())
 ```
 * dict：reference variable by using dict key placeholder ```:key_name```，后接reference内容（以dict形式），可以是variable name
-```
+```python
 cur.execute("SELECT * FROM Tracks WHERE title = :title", {'title': 'My Way'})
 print(cur.fetchall())
 ```
 # UPDATE
 同理同上
-```
+```python
 cur.execute("UPDATE Tracks SET title = :title", {'title': 'Galway Girl'})
 print(cur.fetchall())
 ```
 # DELETE
 同理同上
-```
+```python
 cur.execute("DELETE FROM Tracks WHERE title = :title", {'title': 'Galway Girl'})
 print(cur.fetchall())
 ```
