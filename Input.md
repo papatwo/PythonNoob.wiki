@@ -11,7 +11,7 @@ sys.stdin Input
 ```python
 import sys
 lines = []
-for l in sys.stdin:
-    lines.append(l.strip('\r\n'))
+for l in sys.stdin: # 每回车一次是一行，一行内可以有很多input
+    lines.append(l.strip('\r\n')) # CTRL D结束input
 print(lines)
 ```
